@@ -25,7 +25,7 @@ description: Assess merge-readiness of a pull request, proposed merge or stacked
 
 ## Review Chat Name
 
-Whenever the user asks to review a PR in Codex or Claude Code, rename the current chat to `Reviewing <Linear issue identifier>`, for example `Reviewing ENG-123`. If the PR has no associated Linear issue, use `Reviewing #<PR number>`, for example `Reviewing #456`. Unless the user explicitly requests another title, apply this convention even when the chat already has a title.
+Whenever this skill reviews a PR, apply the same naming convention in Codex, Claude Code, Pi and other agent runtimes. If the PR has an associated Linear issue, rename the current chat or session to exactly its identifier, for example `ENG-123`, with no prefix or suffix. If the PR has no associated Linear issue, use `Reviewing #<PR number>`, for example `Reviewing #456`. Unless the user explicitly requests another title, apply this convention even when the chat already has a title.
 
 - Prefer the Linear issue explicitly supplied for this review. Otherwise identify the primary issue from the PR title, description, linked issue URL, or head branch. Match a complete identifier of the form `[A-Z][A-Z0-9]*-\d+`; do not use an incidental mention of an unrelated issue. Follow the Linear MCP rules below for any issue lookup; a failed lookup does not mean no issue exists.
 - Read only the PR metadata needed to resolve the title before reviewing code. Do not invent an issue identifier or PR number. If neither is available, resolve the PR target first.
@@ -33,11 +33,12 @@ Whenever the user asks to review a PR in Codex or Claude Code, rename the curren
 - **Claude Code:** use the built-in `/rename` command in print mode (requires v2.1.205 or later), targeting the current session ID supplied by the `${CLAUDE_SESSION_ID}` skill substitution. For example, replace the example title below with the chosen title:
 
   ```sh
-  claude --bare --resume '${CLAUDE_SESSION_ID}' --print '/rename Reviewing ENG-123' < /dev/null
+  claude --bare --resume '${CLAUDE_SESSION_ID}' --print '/rename ENG-123' < /dev/null
   ```
 
   `--bare` avoids loading hooks and other customisations; redirecting stdin prevents extra input from being appended to the name. Use only the actual current session ID, never `--continue` or a guessed session. Do not run this command in Codex.
-- Check the rename result before claiming success. If the runtime lacks a supported rename capability, the session ID is unresolved, or renaming fails, report that briefly and continue the authorised review; offer the exact `/rename <chosen title>` command for the user to run where supported. Do not edit session databases or transcripts as a fallback.
+- **Other runtimes, including Pi:** discover and use the runtime's supported chat or session rename tool, command or API, targeting only the current conversation. Keep the chosen title identical across runtimes; do not assume the Codex tool or Claude Code command is available elsewhere.
+- Check the rename result before claiming success. If the runtime lacks a supported rename capability, the session ID is unresolved, or renaming fails, report that briefly with the intended title and continue the authorised review. Provide the runtime's supported manual rename instruction when known, such as `/rename <chosen title>` where supported. Do not edit session databases or transcripts as a fallback.
 - Rename once the review target is known, then retain that title throughout the review. Reapply the convention when the user starts reviewing a different PR in the same chat.
 
 ## Linked Linear Context
