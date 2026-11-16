@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hands-on development"
+  short_description: "Practise key decisions while the agent handles setup"
+  default_prompt: "Use $hands-on-development to help me complete this task while I write the important parts myself. Adjust your help to my familiarity with each part."
+policy:
+  allow_implicit_invocation: true

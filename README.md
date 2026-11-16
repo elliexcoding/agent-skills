@@ -22,6 +22,7 @@ Shared validation helpers live in `scripts/`.
 | `github-pull-request` | Prepares, creates or updates GitHub pull requests with comment cleanup and prose editing before publication, impact and validation evidence, and visual walkthroughs for significant implementations. |
 | `google-cloud-cli-safety` | Applies read-only-first safeguards to gcloud, bq, and gsutil, highlights every non-read operation in a written plan, and explains ready commands in Markdown for manual execution. |
 | `grill-me` | Interviews the user about a plan, resolving design decisions one by one; available only through manual invocation. |
+| `hands-on-development` | Reserves meaningful implementation work for the user during real tasks. Adapts help to their familiarity with each part. Applies when the user requests hands-on practice. |
 | `jev-file-scan` | Uses Jev with Codex and Claude Code to rank source snippets by semantic relevance, with local file selection and file/line references. |
 | `harness-engineering` | Seeds shared Codex and Claude Code guidance through `AGENTS.md` and a `CLAUDE.md` import, plus architecture notes, quality gates, plans, decisions and technical-debt tracking. |
 | `leetcode-coach` | Coaches LeetCode-style interview practice with questions, a graduated hint ladder, debriefs and mock interviews, withholding solutions unless the user asks to see them. |
@@ -80,6 +81,10 @@ Shared validation helpers live in `scripts/`.
 ├── grill-me/
 │   ├── SKILL.md
 │   └── agents/
+├── hands-on-development/
+│   ├── SKILL.md
+│   ├── agents/
+│   └── references/
 ├── harness-engineering/
 │   ├── SKILL.md
 │   ├── agents/
