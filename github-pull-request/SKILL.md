@@ -43,11 +43,11 @@ Include downstream contracts, persisted state, external effects, rollout
 exposure and what reverting code cannot undo. A disabled flag does not make a
 new feature routine. Use the highest applicable depth for mixed work.
 
-| Depth | Evidence and review focus |
+| Review depth label | Evidence and review focus |
 | --- | --- |
-| **Routine** | Bounded maintenance with understood reach, no material behavioural, contract, data, security or operational change, relevant checks and straightforward recovery. Keep review concise. |
-| **Focused** | A bounded feature or behaviour change, nontrivial refactor, or uncertainty that prevents routine treatment. Identify decisions and affected paths needing judgement. |
-| **Critical** | Material risk to permissions, isolation, data integrity, payments, public compatibility, shared infrastructure or availability; broad impact or difficult recovery. Explain failure modes, missing evidence and rollout decisions for domain reviewers. |
+| **🟢 Routine** | Bounded maintenance with understood reach, no material behavioural, contract, data, security or operational change, relevant checks and straightforward recovery. Keep review concise. |
+| **🟡 Focused** | A bounded feature or behaviour change, nontrivial refactor, or uncertainty that prevents routine treatment. Identify decisions and affected paths needing judgement. |
+| **🔴 Critical** | Material risk to permissions, isolation, data integrity, payments, public compatibility, shared infrastructure or availability; broad impact or difficult recovery. Explain failure modes, missing evidence and rollout decisions for domain reviewers. |
 
 Size, package versions and labels do not determine risk. Before treating a
 compatible dependency update as routine, inspect release notes, lockfile changes
@@ -87,8 +87,9 @@ Use the repository template, preserving required fields. Always include
 enough for routine work. Expand only where review needs it:
 
 - **Summary:** Problem and resulting behaviour.
-- **Blast radius:** Review depth and reason, affected users/systems,
-  consequences, recovery and uncertainty.
+- **Blast radius:** Start with the matching review depth label from the table.
+  Keep the emoji and depth name together. Give the reason, affected users and
+  systems, consequences, recovery and uncertainty.
 - **Validation:** Checks actually run and results; omitted checks and impact.
 - **Review notes:** Consequential decisions and paths, when useful.
 - **Reviewer walkthrough:** Only when the gate applies or requested.
@@ -104,8 +105,9 @@ creating the PR, including a GitHub draft PR. Apply it again to revised PR text
 before publishing an update; reuse the previous pass if the text is unchanged.
 For a request for PR text only, return the polished draft without publishing it.
 
-Keep required template headings and fields, issue identifiers, links, code,
-commands, validation results, risk statements and necessary uncertainty intact.
+Keep the review depth label (including its emoji), required template headings
+and fields, issue identifiers, links, code, commands, validation results, risk
+statements and necessary uncertainty intact.
 Remove filler and awkward phrasing without inventing evidence, weakening a
 caveat or dropping a required section. Check that the polished text still
 describes the final diff and checks actually run. This pass covers the PR title
