@@ -1,6 +1,6 @@
 ---
 name: herdr-subagents
-description: Run delegated sub-agent tasks in visible Herdr panes beside the orchestrator when HERDR_ENV=1. Use whenever an agent inside Herdr would start a sub-agent, background agent or parallel helper, or a hook denied the built-in sub-agent tool. Outside Herdr, do not use.
+description: Run delegated sub-agent tasks in visible Herdr panes beside the orchestrator when HERDR_ENV=1. Use whenever an agent inside Herdr would start a sub-agent, background agent or parallel helper, or the user rejected a built-in sub-agent call. Outside Herdr, do not use.
 ---
 
 # Herdr Sub-agents
@@ -89,11 +89,15 @@ Ask the agent in its pane to write the report, or tell the user.
 - Use only the IDs and names returned by the helper. Do not guess pane IDs.
 - If the helper fails for a reason you cannot fix, tell the user. Do not fall
   back to the built-in sub-agent tool without their approval.
+- Use the built-in sub-agent tool inside Herdr only when the user asks for a
+  one-off built-in sub-agent. If the user rejects a built-in sub-agent call, run
+  the task in a pane with this skill.
 
-## Enforcement hook
+## Confirmation hook
 
 `hooks/block_builtin_subagents.py` is a Claude Code `PreToolUse` hook for the
-`Agent|Task` matcher. Inside Herdr it denies built-in sub-agents (except
-`web-fetch`, which only reads pages) and points the agent to this skill. Outside
-Herdr, and inside pane sub-agents, it allows everything. Starting an agent with
-`HERDR_SUBAGENTS_ALLOW_BUILTIN=1` disables it for that session.
+`Agent|Task` matcher. Inside Herdr it returns `ask` for built-in sub-agents
+(except `web-fetch`, which only reads pages), so the user approves a one-off or
+rejects it in favour of a pane. Outside Herdr, and inside pane sub-agents, it
+allows everything. Starting an agent with `HERDR_SUBAGENTS_ALLOW_BUILTIN=1`
+disables it for that session.

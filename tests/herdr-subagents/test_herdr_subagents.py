@@ -227,9 +227,9 @@ class HookTests(unittest.TestCase):
     def test_outside_herdr_allows(self):
         self.assertIsNone(self.run_hook({"tool_name": "Agent", "tool_input": {}}))
 
-    def test_inside_herdr_denies_agent(self):
+    def test_inside_herdr_asks_before_builtin_agent(self):
         result = self.run_hook({"tool_name": "Agent", "tool_input": {}}, HERDR_ENV="1")
-        self.assertEqual(result["hookSpecificOutput"]["permissionDecision"], "deny")
+        self.assertEqual(result["hookSpecificOutput"]["permissionDecision"], "ask")
         self.assertIn("herdr_subagent.py", result["hookSpecificOutput"]
                       ["permissionDecisionReason"])
 
