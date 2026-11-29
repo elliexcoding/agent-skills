@@ -25,6 +25,7 @@ Shared validation helpers live in `scripts/`.
 | `hands-on-development` | Reserves meaningful implementation work for the user during real tasks. Adapts help to their familiarity with each part. Applies when the user requests hands-on practice. |
 | `jev-file-scan` | Uses Jev with Codex and Claude Code to rank source snippets by semantic relevance, with local file selection and file/line references. |
 | `harness-engineering` | Seeds shared Codex and Claude Code guidance through `AGENTS.md` and a `CLAUDE.md` import, plus architecture notes, quality gates, plans, decisions and technical-debt tracking. |
+| `herdr-subagents` | Inside Herdr, runs each delegated task as a separate agent in a visible pane beside the orchestrator, with a Claude Code hook that redirects built-in sub-agents. Does nothing outside Herdr. |
 | `leetcode-coach` | Coaches LeetCode-style interview practice with questions, a graduated hint ladder, debriefs and mock interviews, withholding solutions unless the user asks to see them. |
 | `no-comments` | Cleans redundant or stale comments before PR creation or branch pushes, preserving useful rationale, contracts and functional directives. |
 | `refactor-safely` | Guides behavior-preserving refactors with explicit scope, characterization tests, small steps, validation, and reviewable change discipline. |
@@ -90,6 +91,10 @@ Shared validation helpers live in `scripts/`.
 │   ├── agents/
 │   ├── assets/
 │   ├── references/
+│   └── scripts/
+├── herdr-subagents/
+│   ├── SKILL.md
+│   ├── hooks/
 │   └── scripts/
 ├── leetcode-coach/
 │   ├── SKILL.md
@@ -275,6 +280,7 @@ with PyYAML available for the compatibility tests:
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_*.py'
 python3 -B -m unittest discover -s harness-engineering/scripts -p 'test_*.py'
+python3 -B -m unittest discover -s tests/herdr-subagents -p 'test_*.py'
 ```
 
 For skills that include scripts, also run the script's dry-run or help command
