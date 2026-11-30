@@ -8,11 +8,14 @@ lower change risk, not ceremony.
 
 - The description names the affected users, systems, and contracts, including
   relevant downstream consumers outside the diff.
-- Review depth follows actual consequences, reach, recovery, and evidence;
-  neither a small diff nor a package version label establishes low risk.
-- Mixed changes receive the highest applicable review depth. Material unknowns
-  are explicit and prevent routine treatment.
-- Routine maintenance receives a concise description without discretionary
+- The Low, Medium or High risk level follows actual CI coverage, consequences,
+  reach, recovery, and evidence; neither a small diff nor a package version
+  label establishes Low risk.
+- A Low rating names the tests that exercise the changed behaviour rather than
+  assuming CI will catch failures.
+- Mixed changes receive the highest applicable level. Material unknowns are
+  explicit and rate High until resolved.
+- Low-risk maintenance receives a concise description without discretionary
   reviewer requests or visual artefacts. Existing approval and merge rules hold.
 - New endpoints and other significant implementations include a compact,
   evidence-backed walkthrough. Risky maintenance gets appropriate scrutiny

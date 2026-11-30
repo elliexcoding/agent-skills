@@ -6,7 +6,7 @@ Review broad intent and acceptance criteria first, then trace the architectural 
 
 ## Risk triage
 
-Prioritize impact, reachability, reversibility, blast radius, and uncertainty. Increase scrutiny where the change crosses authentication, authorization, data ownership, network, deployment, persistence, or other trust boundaries.
+Prioritize impact, reachability, reversibility, blast radius, and uncertainty. Increase scrutiny where the change crosses authentication, authorization, data ownership, network, deployment, persistence, or other trust boundaries. Rate and report the result using [the risk assessment](risk-assessment.md).
 
 ## General lenses
 
@@ -50,7 +50,7 @@ For oversized, generated, binary, dependency-heavy, or incomplete PRs, state the
 
 ## Report contract
 
-Follow the report order in [the skill's output contract](../SKILL.md#output). Order findings by severity and then confidence. Each finding contains a concise imperative title, location, trigger, consequence, evidence, and smallest remediation. Use `No findings.` when none meet the threshold.
+Follow the report order in [the skill's output contract](../SKILL.md#output), starting with the risk rating. Order findings by severity and then confidence. Each finding contains a concise imperative title, location, trigger, consequence, evidence, and smallest remediation. Use `No findings.` when none meet the threshold.
 
 ## Review response quality
 

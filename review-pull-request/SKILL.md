@@ -10,18 +10,18 @@ description: Assess merge-readiness of a pull request, proposed merge or stacked
 - Review with ownership of code health, production risk and wider system impact, supporting the user's development towards L5 and beyond.
 - Keep reviewed artefacts and external review state read-only; renaming the current chat as described below is permitted. Recommend a verdict in the response, but never post PR comments or submit a review or verdict.
 - Review from the current checkout and its already checked-out branch. Do not create, enter, or hand off to another worktree, clone, branch, or checkout, and do not switch branches for the review.
-- Lead with material findings, not a change summary or praise.
+- Lead with the risk rating, then material findings, not a change summary or praise.
 
 ## Workflow
 
 1. Resolve the PR identity and rename the current chat using the convention below before inspecting the diff.
 2. Establish objective, acceptance criteria, base/head, repository instructions, and changed-file inventory.
 3. Read the PR description, linked context, existing CI evidence, and dependency changes.
-4. Classify risk and inspect the architectural main path before line-level details. Apply the relevant architecture, tech lead and engineering management lenses in the review playbook.
+4. Form a provisional risk rating using the [risk assessment](references/risk-assessment.md) and inspect the architectural main path before line-level details. Apply the relevant architecture, tech lead and engineering management lenses in the review playbook.
 5. Review every changed line in scope plus enough callers, configuration, tests, and documentation to prove behavior.
 6. Load specialist guidance only for the behaviours and risks present in the diff.
 7. Disconfirm candidate findings by searching for guards, invariants, tests, and caller guarantees.
-8. Report findings, verdict, evidence, coverage, and residual risk. Include leadership analysis and explain the judgement behind useful recommendations directly in the same response.
+8. Confirm the risk rating against the evidence gathered, then report it with findings, verdict, evidence, coverage, and residual risk. Include leadership analysis and explain the judgement behind useful recommendations directly in the same response.
 
 ## Review Chat Name
 
@@ -67,6 +67,7 @@ Select references by changed behaviour, not file extension alone. Read the
 relevant sections and expand when a finding depends on neighbouring guidance.
 These lenses replace loading separate general or language review skills.
 
+- [Risk assessment](references/risk-assessment.md): every review; dimensions, calibration and report format for the Low, Medium or High rating.
 - [Review playbook](references/review-playbook.md): leadership judgement and feedback for each review, plus risk, severity and finding calibration for nontrivial reviews.
 - [Python](references/python.md): Python runtime, typing, packaging or async changes.
 - [Rust](references/rust.md): ownership, features, unsafe/FFI or concurrency changes.
@@ -79,13 +80,16 @@ These lenses replace loading separate general or language review skills.
 
 Use this report order:
 
-1. Findings.
-2. Recommended verdict and confidence.
-3. Review coverage.
-4. CI/local evidence.
-5. Open questions.
-6. Residual risks.
-7. Leadership perspective: relevant architectural trade-offs, delivery and team impact, and the judgement behind the recommendations.
+1. Risk assessment: `🟢 Low`, `🟡 Medium` or `🔴 High`, with the reason, and the reviewer guidance its level requires.
+2. Findings.
+3. Recommended verdict and confidence.
+4. Review coverage.
+5. CI/local evidence.
+6. Open questions.
+7. Residual risks.
+8. Leadership perspective: relevant architectural trade-offs, delivery and team impact, and the judgement behind the recommendations.
+
+The risk rating and the verdict are independent. A High rating directs human attention; it is not a finding and does not by itself justify `REQUEST CHANGES`.
 
 Use exactly one recommended verdict: `APPROVE`, `COMMENT`, `REQUEST CHANGES`, or `INCONCLUSIVE`. Use `INCONCLUSIVE` when missing, pending, or failed essential evidence prevents a responsible merge-readiness judgment; missing evidence itself is not an actionable finding. State `No findings.` when appropriate; never invent an issue to appear thorough.
 
@@ -93,7 +97,7 @@ Return the complete review directly in the current harness conversation, whether
 
 ## Red Flags
 
-- Green CI is not proof of correctness or adequate test coverage.
+- Green CI is not proof of correctness or adequate test coverage. Do not rate risk Low on the assumption that CI will catch failures; verify that tests exercise the changed behaviour.
 - A dirty or inconvenient checkout is not permission to create an isolated worktree or change branches; report any resulting evidence limitation.
 - A ready authenticated Linear browser tab or an extra MCP discovery step is not a reason to use computer-use for Linear.
 - Do not publish review state or rerun, cancel, approve, or otherwise alter cloud checks.

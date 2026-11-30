@@ -36,29 +36,36 @@ Run missing checks required by the repository or justified by the change. Avoid
 repeating successful checks on unchanged code without a new concern. Record
 exact commands, results and material omissions without implying they ran.
 
-## Blast radius and review depth
+## Blast radius and risk
 
-Assess reach, consequences, recovery and uncertainty from code and consumers.
-Include downstream contracts, persisted state, external effects, rollout
-exposure and what reverting code cannot undo. A disabled flag does not make a
-new feature routine. Use the highest applicable depth for mixed work.
+Assess CI coverage, reach, consequences, recovery and uncertainty from code,
+tests and consumers. Include downstream contracts, persisted state, external
+effects, rollout exposure and what reverting code cannot undo. A disabled flag
+does not make a new feature Low risk. Use the highest applicable level for
+mixed work.
 
-| Review depth label | Evidence and review focus |
-| --- | --- |
-| **🟢 Routine** | Bounded maintenance with understood reach, no material behavioural, contract, data, security or operational change, relevant checks and straightforward recovery. Keep review concise. |
-| **🟡 Focused** | A bounded feature or behaviour change, nontrivial refactor, or uncertainty that prevents routine treatment. Identify decisions and affected paths needing judgement. |
-| **🔴 Critical** | Material risk to permissions, isolation, data integrity, payments, public compatibility, shared infrastructure or availability; broad impact or difficult recovery. Explain failure modes, missing evidence and rollout decisions for domain reviewers. |
+The rating tells a human reviewer where to spend attention. Use the same
+`🟢 Low`, `🟡 Medium` and `🔴 High` labels as the `review-pull-request` skill
+so author and reviewer ratings can be compared.
 
-Size, package versions and labels do not determine risk. Before treating a
-compatible dependency update as routine, inspect release notes, lockfile changes
-and affected usage. Unknown reach or material missing validation prevents routine
-classification. Give a short evidence-backed reason for the selected depth.
+| Risk label | Evidence | Reviewer guidance to state |
+| --- | --- | --- |
+| **🟢 Low** | Bounded change with understood reach; tests that ran exercise the changed behaviour; no material contract, data, security or operational change; a revert undoes every effect. | Confirm intent; CI covers the change. |
+| **🟡 Medium** | A bounded feature or behaviour change, nontrivial refactor, or uncertainty that prevents Low. CI covers the main path but not every edge case or design decision. | Name the decisions and paths needing judgement. |
+| **🔴 High** | CI cannot catch the important failures, or effects survive a revert: permissions, isolation, data integrity, migrations, payments, public compatibility, shared infrastructure, availability or external side effects. | Name the areas to read line by line, what CI does not cover, and the rollout and recovery plan. |
+
+Size, package versions and labels do not determine risk. Before rating a
+compatible dependency update Low, inspect release notes, lockfile changes and
+affected usage. Do not rate Low on the assumption that CI will catch failures;
+name the tests that exercise the change. Unknown reach, unknown coverage or
+material missing validation rates High until resolved. Give a short
+evidence-backed reason that names the factor that set the level.
 
 Classification is a recommendation, not merge authority. Preserve CODEOWNERS,
 required checks, branch protection and human merge gates. Do not request
-reviewers, enable auto-merge or change protections merely because of a category.
-Use [the quality checklist](references/pr-quality-checklist.md) for focused or
-critical changes, applying only its relevant checks.
+reviewers, enable auto-merge or change protections merely because of a level.
+Use [the quality checklist](references/pr-quality-checklist.md) for Medium or
+High changes, applying only its relevant checks.
 
 ## Walkthrough gate
 
@@ -84,12 +91,13 @@ including scope changes, rather than the conversation or abandoned approaches.
 Use the repository template, preserving required fields. Always include
 **Blast radius** (or a labelled subsection of the template's risk section) and
 **Validation**. Without a template, a short summary plus those two sections is
-enough for routine work. Expand only where review needs it:
+enough for Low-risk work. Expand only where review needs it:
 
 - **Summary:** Problem and resulting behaviour.
-- **Blast radius:** Start with the matching review depth label from the table.
-  Keep the emoji and depth name together. Give the reason, affected users and
-  systems, consequences, recovery and uncertainty.
+- **Blast radius:** Start with the matching risk label from the table. Keep
+  the emoji and level name together. Give the reason, reviewer guidance for
+  that level, affected users and systems, consequences, recovery and
+  uncertainty.
 - **Validation:** Checks actually run and results; omitted checks and impact.
 - **Review notes:** Consequential decisions and paths, when useful.
 - **Reviewer walkthrough:** Only when the gate applies or requested.
@@ -105,7 +113,7 @@ creating the PR, including a GitHub draft PR. Apply it again to revised PR text
 before publishing an update; reuse the previous pass if the text is unchanged.
 For a request for PR text only, return the polished draft without publishing it.
 
-Keep the review depth label (including its emoji), required template headings
+Keep the risk label (including its emoji), required template headings
 and fields, issue identifiers, links, code, commands, validation results, risk
 statements and necessary uncertainty intact.
 Remove filler and awkward phrasing without inventing evidence, weakening a
